@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Native Poppy - Smooth Animations & Micro-interactions
+   ========================================================================== */
+
+:root {
+  --anim-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-duration: 0.75s;
+}
+
+/* 1. Hero Banner Entrance & Subtle Ken Burns */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.banner__media img {
+  animation: heroZoom 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.banner__box > * {
+  opacity: 0;
+  animation: heroFadeUp 0.85s var(--anim-ease-out) forwards;
+}
+
+.banner__box > *:nth-child(1) { animation-delay: 0.1s; }
+.banner__box > *:nth-child(2) { animation-delay: 0.25s; }
+.banner__box > *:nth-child(3) { animation-delay: 0.4s; }
+
+/* 2. Scroll-Reveal States */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--anim-duration) var(--anim-ease-out),
+    transform var(--anim-duration) var(--anim-ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered grid items */
+.collage__item.reveal-on-scroll,
+.multicolumn-list__item.reveal-on-scroll {
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+/* 3. Card & Collage Image Hover Zoom */
+.collage-card .media img,
+.card__media .media img,
+.multicolumn-card__image-wrapper .media img {
+  transition: transform 0.65s var(--anim-ease-out);
+}
+
+.collage-card:hover .media img,
+.card-wrapper:hover .card__media .media img,
+.multicolumn-card:hover .multicolumn-card__image-wrapper .media img {
+  transform: scale(1.05);
+}
+
+.card-wrapper,
+.collage-card {
+  transition: transform 0.35s var(--anim-ease-out);
+}
+
+/* 4. Button Micro-interactions */
+.button,
+.shopify-challenge__button {
+  transition:
+    transform 0.25s var(--anim-ease-out),
+    box-shadow 0.25s var(--anim-ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 5. Header Nav Underline & Scroll Elevation */
+.header-wrapper {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.header-wrapper.is-scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header__menu-item {
+  position: relative;
+}
+
+.header__menu-item span {
+  position: relative;
+}
+
+.header__menu-item span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--anim-ease-out);
+}
+
+.header__menu-item:hover span::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 6. Social Icons Hover */
+.list-social__link {
+  transition: transform 0.25s var(--anim-ease-out), opacity 0.25s ease;
+}
+
+.list-social__link:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .banner__media img,
+  .banner__box > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .collage-card .media img,
+  .card__media .media img,
+  .multicolumn-card__image-wrapper .media img,
+  .button,
+  .header__menu-item span::after,
+  .list-social__link {
+    transition: none !important;
+  }
+}
