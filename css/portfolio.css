@@ -55,7 +55,7 @@ h2{font-size:clamp(44px,4.5vw,68px)}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-bottom:40px}
 .projects button{text-align:left;font:bold 20px Muli}
 .projects svg{float:right}
-.floral,.math{display:grid;place-items:center;aspect-ratio:1.65;border-radius:16px;margin-bottom:18px;font:italic clamp(35px,4vw,58px) Playfair;color:white;background:linear-gradient(#35192355,#35192377),var(--photo,url(../assets/Grand-Wrap-Bright-and-Cheery.jpg)) center/cover}
+.floral,.math{display:grid;place-items:center;aspect-ratio:1.65;border-radius:16px;margin-bottom:18px;font:italic clamp(35px,4vw,58px) Playfair;color:white;background:linear-gradient(#35192355,#35192377),var(--photo,url(../assets/bouquet-bright.webp)) center/cover}
 .math{background:#e5ecdc radial-gradient(#c3d1b8 1px,transparent 1px) 0 0/18px 18px;color:#486543;font:clamp(54px,6vw,90px) Caveat}
 .projects button:hover span{box-shadow:0 8px 20px #59333e22}
 #contact{text-align:center;padding:68px 0 84px}
